@@ -1,0 +1,50 @@
+<div class="container">
+  <header class="header">
+    <h1>Minha Lista de Tarefas</h1>
+    <button class="theme-toggle" (click)="toggleTheme()" aria-label="Alternar tema">
+      ☀️ / 🌙
+    </button>
+  </header>
+
+  <form class="form-add" (ngSubmit)="adicionarTarefa()">
+    <input
+      type="text"
+      placeholder="O que precisa ser feito?"
+      [(ngModel)]="novaTarefa.descricao"
+      name="descricao"
+      required
+    />
+    <button type="submit">Adicionar</button>
+  </form>
+
+  <ul class="task-list">
+    <li *ngIf="tarefas.length === 0" class="empty-list-message">
+      <span>Nenhuma tarefa por aqui. Adicione uma! ✨</span>
+    </li>
+
+    <li *ngFor="let tarefa of tarefas">
+      <label class="custom-checkbox">
+        <input
+          type="checkbox"
+          [(ngModel)]="tarefa.concluida"
+          (change)="atualizarStatus(tarefa)"
+        />
+        <span class="checkmark"></span>
+      </label>
+
+      <span class="task-description" [ngClass]="{'completed': tarefa.concluida}">
+        {{ tarefa.descricao }}
+      </span>
+
+      <button class="delete-btn" (click)="deletarTarefa(tarefa.id)" aria-label="Deletar tarefa">
+        🗑️
+      </button>
+    </li>
+  </ul>
+
+  <footer class="footer">
+    <p>
+      Feito por <a href="https://github.com/VitoriaAlvim7" target="_blank" rel="noopener noreferrer">Vitoria Alvim</a>
+    </p>
+  </footer>
+</div>

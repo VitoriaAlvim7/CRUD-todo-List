@@ -1,0 +1,237 @@
+:host {
+  --font-family: 'Poppins', sans-serif;
+  --bg-color: #f4f7f9;
+  --card-bg-color: #ffffff;
+  --text-color: #333333;
+  --text-color-light: #888888;
+  --primary-color: #367BF5;
+  --primary-color-hover: #2a63c8;
+  --border-color: #e0e0e0;
+  --delete-color: #e74c3c;
+  --delete-color-hover: #c0392b;
+  --shadow-color: rgba(0, 0, 0, 0.08);
+  --checkbox-border-color: #cccccc;
+}
+
+:host-context([data-theme='dark']) {
+  --bg-color: #121212;
+  --card-bg-color: #1e1e1e;
+  --text-color: #e0e0e0;
+  --text-color-light: #bbbbbb;
+  --primary-color: #4A90E2;
+  --primary-color-hover: #5aa1f2;
+  --border-color: #333333;
+  --delete-color: #ff6b6b;
+  --delete-color-hover: #ff8787;
+  --shadow-color: rgba(0, 0, 0, 0.4);
+  --checkbox-border-color: #555555;
+}
+
+.container {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2rem;
+  font-family: var(--font-family);
+  background-color: var(--card-bg-color);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px var(--shadow-color);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1rem;
+}
+
+h1 {
+  color: var(--text-color);
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.theme-toggle {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-color);
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0.5rem 0.8rem;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.theme-toggle:hover {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.form-add {
+  display: flex;
+  margin-bottom: 2rem;
+}
+
+.form-add input {
+  flex-grow: 1;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px 0 0 8px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-size: 1rem;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.form-add input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.form-add button {
+  padding: 0.8rem 1.5rem;
+  border: none;
+  background-color: var(--primary-color);
+  color: white;
+  cursor: pointer;
+  border-radius: 0 8px 8px 0;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.form-add button:hover {
+  background-color: var(--primary-color-hover);
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-list li {
+  display: flex;
+  align-items: center;
+  padding: 1rem 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color 0.2s ease;
+}
+
+.task-list li:last-child {
+  border-bottom: none;
+}
+
+.task-list li:hover {
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+:host-context([data-theme='dark']) .task-list li:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.task-description {
+  flex-grow: 1;
+  margin-left: 1rem;
+  color: var(--text-color);
+  transition: color 0.3s ease;
+}
+
+.task-description.completed {
+  text-decoration: line-through;
+  color: var(--text-color-light);
+}
+
+.empty-list-message {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-color-light);
+}
+
+.delete-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-color-light);
+  cursor: pointer;
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 0 0.5rem;
+  transition: color 0.3s ease;
+}
+
+.delete-btn:hover {
+  color: var(--delete-color);
+}
+
+.custom-checkbox {
+  position: relative;
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+}
+
+.custom-checkbox input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 22px;
+  width: 22px;
+  background-color: transparent;
+  border: 2px solid var(--checkbox-border-color);
+  border-radius: 50%;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.custom-checkbox:hover input ~ .checkmark {
+  border-color: var(--primary-color);
+}
+
+.custom-checkbox input:checked ~ .checkmark {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+  left: 7px;
+  top: 3px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+.custom-checkbox input:checked ~ .checkmark:after {
+  display: block;
+}
+
+.footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  color: var(--text-color-light);
+}
+
+.footer a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.footer a:hover {
+  color: var(--primary-color-hover);
+}
